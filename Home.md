@@ -12,3 +12,40 @@ body
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P3FJJXM"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+
+#pr api
+POST https://monitoring.googleapis.com/v3/bexcom/alertPolicies 
+{
+  "displayName": "SSL certificate expiring soon",
+  "conditions": [
+    {
+      "displayName": "SSL certificate expiring soon",
+      "conditionThreshold": {
+        "filter": "metric.type=\"monitoring.googleapis.com/uptime_check/time_until_ssl_cert_expires\" AND resource.type=\"uptime_url\"",
+        "comparison": "COMPARISON_LT",
+        "thresholdValue": 15,
+        "duration": "600s",
+        "trigger": {
+          "count": 1
+        },
+        "aggregations": [
+          {
+            "alignmentPeriod": "1200s",
+            "perSeriesAligner": "ALIGN_NEXT_OLDER",
+            "crossSeriesReducer": "REDUCE_MEAN",
+            "groupByFields": [
+              "resource.label.*"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "combiner": "OR",
+  "enabled": true,
+  "userLabels": {
+    "uptime": "ssl_cert_expiration",
+    "version": "1"
+  },
+  "notificationChannels": []
+}
