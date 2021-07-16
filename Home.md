@@ -55,4 +55,7 @@ POST https://monitoring.googleapis.com/v3/bexcom/alertPolicies
 
 
 PIA kye
-AIzaSyBDbc8Ta_b-ORnF1BKrVG4649IBjtqXdrw
+AIzaSyBDbc8Ta_b-ORnF1BKrVG4649IBjtqXd
+bexcom sie html
+
+google-site-verification: google328e44962b4403cb.html
